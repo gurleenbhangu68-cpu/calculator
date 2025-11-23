@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modern Classical Calculator</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #1f1c2c, #928dab);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .calculator {
+            width: 340px;
+            background: #2c2c2c;
+            border-radius: 18px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.4);
+            padding: 20px;
+            border: 1px solid #444;
+        }
+
+        .calc-display {
+            width: 100%;
+            height: 70px;
+            background: #111;
+            border: none;
+            border-radius: 12px;
+            color: #0ff0fc;
+            font-size: 32px;
+            padding: 10px;
+            text-align: right;
+            box-shadow: inset 0 0 8px #000;
+        }
+
+        .btn-custom {
+            height: 65px;
+            font-size: 22px;
+            border-radius: 12px;
+        }
+
+        .btn-number {
+            background: #3a3a3a;
+            color: white;
+        }
+        .btn-number:hover {
+            background: #4a4a4a;
+        }
+
+        .btn-operator {
+            background: #ff9f0a;
+            color: black;
+        }
+        .btn-operator:hover {
+            background: #ffb52f;
+        }
+
+        .btn-equal {
+            background: #00d4ff;
+            color: black;
+        }
+        .btn-equal:hover {
+            background: #42e2ff;
+        }
+
+        .btn-clear {
+            background: #ff453a;
+            color: white;
+        }
+        .btn-clear:hover {
+            background: #ff5e5a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <!-- Display -->
+        <input type="text"  id="display" class="calc-display mb-3" disabled id="display" placeholder="0">
+
+        <!-- Buttons Grid -->
+        <div class="container">
+            <div class="row g-2">
+                <div class="col-6">
+                    <button class="btn btn-clear btn-custom w-100" onclick=" allclear()">C</button>
+                </div>
+                
+                <div class="col-3">
+                    <button class="btn btn-operator btn-custom w-100" onclick="appendtodisplay('/')">÷</button>
+                </div>
+                <div class="col-3">
+                    <button class="btn btn-operator btn-custom w-100" onclick="appendtodisplay('*')">×</button>
+                </div>
+
+                <!-- Numbers -->
+                <div class="col-3"><button class="btn btn-number btn-custom w-100" onclick="appendtodisplay('7')">7</button></div>
+                <div class="col-3"><button class="btn btn-number btn-custom w-100" onclick="appendtodisplay('8')">8</button></div>
+                <div class="col-3"><button class="btn btn-number btn-custom w-100" onclick="appendtodisplay('9')">9</button></div>
+                <div class="col-3"><button class="btn btn-operator btn-custom w-100" onclick="appendtodisplay('-')">−</button></div>
+
+                <div class="col-3"><button class="btn btn-number btn-custom w-100" onclick="appendtodisplay('4')">4</button></div>
+                <div class="col-3"><button class="btn btn-number btn-custom w-100" onclick="appendtodisplay('5')">5</button></div>
+                <div class="col-3"><button class="btn btn-number btn-custom w-100" onclick="appendtodisplay('6')">6</button></div>
+                <div class="col-3"><button class="btn btn-operator btn-custom w-100" onclick="appendtodisplay('+')">+</button></div>
+
+                <div class="col-3"><button class="btn btn-number btn-custom w-100" onclick="appendtodisplay('1')">1</button></div>
+                <div class="col-3"><button class="btn btn-number btn-custom w-100" onclick="appendtodisplay('2')">2</button></div>
+                <div class="col-3"><button class="btn btn-number btn-custom w-100" onclick="appendtodisplay('3')">3</button></div>
+                <div class="col-3" rowspan="2">
+                    <button class="btn btn-equal btn-custom w-100 h-100" onclick="calculate()">=</button>
+                </div>
+
+                <div class="col-9">
+                    <button class="btn btn-number btn-custom w-100" onclick="appendtodisplay('0')">0</button>
+                </div>
+                <div class="col-3">
+                    <button class="btn btn-number btn-custom w-100" onclick="appendtodisplay('.')">.</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <script>
+        const display = document.getElementById("display");
+
+        function append(val) {
+            display.value += val;
+        }
+
+        function clearDisplay() {
+            display.value = "";
+        }
+
+        function calculate() {
+            try {
+                display.value = eval(display.value);
+            } catch {
+                display.value = "Error";
+            }
+        }
+    </script> -->
+<script src="script.js"></script>
+</body>
+</html>
